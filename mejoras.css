@@ -1,0 +1,87 @@
+/* ===== MEJORAS VISUALES · ArcoDev ===== */
+:root {
+    --sombra: 0 10px 30px rgba(74, 50, 38, .12);
+    --sombra-alta: 0 18px 40px rgba(74, 50, 38, .22);
+    --suave: cubic-bezier(.22, 1, .36, 1);
+}
+body { overflow-x: hidden; }
+h1, h2 { text-wrap: balance; }
+:focus-visible { outline: 3px solid var(--jengibre); outline-offset: 3px; }
+
+/* Barra con efecto vidrio */
+.barra-superior { background: rgba(74, 50, 38, .94); backdrop-filter: blur(10px); transition: box-shadow .3s, padding .3s; }
+.barra-superior.con-sombra { box-shadow: 0 8px 24px rgba(0, 0, 0, .25); padding-block: 7px; }
+.nav-principal a { font-size: 1.1rem; position: relative; }
+.nav-principal a::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px;
+    border-radius: 3px; background: var(--jengibre); transform: scaleX(0); transition: transform .3s var(--suave);
+}
+.nav-principal a:hover::after, .nav-principal a.activo::after { transform: scaleX(1); }
+.nav-principal a.activo { color: #FFB27D; }
+
+/* Portada */
+.hero { background: radial-gradient(circle at 50% 0, #FFF8EA, var(--crema) 70%); }
+.hero-fotos { width: min(960px, 94%); }
+.hero-fotos > * { animation: entrar .9s var(--suave) both; transition: scale .4s var(--suave); }
+.hero-fotos > :nth-child(2) { animation-delay: .15s; }
+.hero-fotos > :nth-child(3) { animation-delay: .3s; }
+.hero-fotos > :hover { scale: 1.05; }
+.hero h1, .hero-subtitulo, .hero-botones { animation: entrar .9s .35s var(--suave) both; }
+.hero-botones { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; margin-top: 28px; position: relative; }
+.hero-botones a {
+    padding: 12px 28px; border-radius: 999px; font-weight: 700; text-decoration: none;
+    border: 2px solid var(--chocolate); color: var(--chocolate); transition: translate .25s, box-shadow .25s;
+}
+.hero-botones a:first-child { background: var(--chocolate); color: var(--crema); }
+.hero-botones a:hover { translate: 0 -3px; box-shadow: var(--sombra); }
+@keyframes entrar { from { opacity: 0; translate: 0 28px; } }
+
+/* Jerarquía de títulos */
+.conoce, .dia, .galeria, .productos, .donaciones, .social { padding-block: clamp(56px, 8vw, 96px); }
+.dia h2, .galeria h2, .productos h2, .donaciones h2, .social h2 { font-size: clamp(1.9rem, 4vw, 2.6rem); line-height: 1.2; }
+.dia h2::after, .galeria h2::after, .productos h2::after, .donaciones h2::after, .social h2::after {
+    content: ""; display: block; width: 64px; height: 5px; margin: 10px auto 14px;
+    border-radius: 5px; background: var(--jengibre);
+}
+
+/* Microinteracciones */
+.etiqueta, .paso-icono { transition: translate .25s, scale .25s; }
+.etiqueta:hover { translate: 0 -3px; }
+.paso:hover .paso-icono { scale: 1.15; }
+.tarjeta-foto { border-radius: 18px; }
+.tarjeta-foto-img, .producto-foto img, .conoce-foto { transition: scale .6s var(--suave); }
+.tarjeta-foto:hover img, .producto-foto:hover img, .conoce-foto-caja:hover img { scale: 1.07; }
+.producto-foto { overflow: hidden; }
+.producto-tarjeta { box-shadow: var(--sombra); transition: transform .3s var(--suave), box-shadow .3s; }
+.producto-tarjeta:hover { box-shadow: var(--sombra-alta); }
+.producto-info button { border-radius: 999px; }
+dialog[open] { animation: entrar .35s var(--suave); }
+
+/* Aparición al hacer scroll */
+.revelar { opacity: 0; translate: 0 32px; }
+.revelar.visto { opacity: 1; translate: 0 0; transition: opacity .7s var(--suave), translate .7s var(--suave); }
+
+/* Footer */
+.pie { padding: 44px 20px 28px; border-top: 6px solid var(--jengibre); }
+.pie-marca { font: 700 1.6rem var(--fuente-titulo); margin: 0; }
+.pie p { margin: 6px 0; }
+.pie-credito { margin-top: 22px !important; padding-top: 18px; border-top: 1px solid rgba(246, 233, 207, .2); }
+.pie-credito strong { color: #FFB27D; letter-spacing: .5px; }
+
+/* Botón volver arriba */
+.subir {
+    position: fixed; right: 18px; bottom: 18px; z-index: 15; width: 48px; height: 48px; padding: 0;
+    border-radius: 50%; box-shadow: var(--sombra-alta); opacity: 0; visibility: hidden; transition: .3s;
+}
+.subir.visible { opacity: 1; visibility: visible; }
+
+@media (max-width: 600px) {
+    .nav-principal { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; }
+    .nav-principal a { white-space: nowrap; font-size: 1rem; }
+    .hero { padding-top: 32px; }
+    .producto-info { padding: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+}
