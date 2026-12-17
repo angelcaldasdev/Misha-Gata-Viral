@@ -67,7 +67,7 @@ dialog[open] { animation: entrar .35s var(--suave); }
     flex-wrap: wrap;
     justify-content: space-between;
     gap: 8px 24px;
-    padding: 28px max(20px, 7.5%) 72px;
+    padding: 12px max(20px, 7.5%);
     background: #FFFAF1;
     border-top: 1px solid #E8D5B5;
     color: #6E5D52;
@@ -77,7 +77,7 @@ dialog[open] { animation: entrar .35s var(--suave); }
 }
 .pie p { margin: 0; }
 .pie strong { color: var(--chocolate); font-weight: 700; }
-@media (max-width: 600px) { .pie { justify-content: center; text-align: center; } }
+@media (max-width: 600px) { .pie { justify-content: center; text-align: center; padding-inline: 72px; } }
 
 /* Botón volver arriba */
 .subir {
