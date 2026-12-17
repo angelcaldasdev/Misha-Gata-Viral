@@ -61,16 +61,23 @@ dialog[open] { animation: entrar .35s var(--suave); }
 .revelar { opacity: 0; translate: 0 32px; }
 .revelar.visto { opacity: 1; translate: 0 0; transition: opacity .7s var(--suave), translate .7s var(--suave); }
 
-/* Footer con los colores de Misha */
+/* Footer claro: derechos a la izquierda y crédito a la derecha */
 .pie {
-    padding: 28px 20px;
-    background: var(--chocolate);
-    border-top: 4px solid var(--jengibre);
-    color: var(--crema);
-    font-size: .95rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 24px;
+    padding: 28px max(20px, 7.5%) 72px;
+    background: #FFFAF1;
+    border-top: 1px solid #E8D5B5;
+    color: #6E5D52;
+    font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+    font-size: .875rem;
+    text-align: left;
 }
 .pie p { margin: 0; }
-.pie strong { color: #FFB27D; font-weight: 700; }
+.pie strong { color: var(--chocolate); font-weight: 700; }
+@media (max-width: 600px) { .pie { justify-content: center; text-align: center; } }
 
 /* Botón volver arriba */
 .subir {
